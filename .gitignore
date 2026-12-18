@@ -1,0 +1,35 @@
+# The public tree contains only the UI, sample metadata, source and layout.
+# Local audio, cover scans, build output and private catalogs stay on this device.
+assets/collection.js
+assets/covers/
+assets/local/
+local/
+dist/
+work/
+node_modules/
+library.json
+*.local.*
+*.wav
+*.flac
+*.ape
+*.dsf
+*.dff
+*.mp3
+*.m4a
+*.cue
+*.log
+*.m3u*
+*.fpl*
+*.sqlite*
+*.db
+*.fplite
+*.zip
+*.exe
+*.dll
+*.fb2k-component
+*.pem
+*.key
+.env*
+Thumbs.db
+.DS_Store
+
