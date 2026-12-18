@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; img-src 'self' file: data:; style-src 'self' file: 'unsafe-inline'; media-src file:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>罗德岛 · 夜航 ｜ RHODES ISLAND AUDIO</title>
+<link rel="stylesheet" href="terminal.css">
+<link rel="stylesheet" href="watch.css">
+</head>
+<body>
+<audio id="audio" preload="none"></audio>
+<main id="app">
+<div class="stage">
+<div class="terrain" aria-hidden="true"><div class="plate"><img id="sky" alt="" src="assets/landship.png"><img id="night" alt="" src="assets/night.png"><i class="beacon main"></i><i class="beacon bow"></i><i class="beacon stern"></i></div><div class="dust"></div></div>
+<header>
+<div class="brand">
+<svg class="tower" viewBox="0 0 88 78" fill="white" aria-label="罗德岛塔徽"><path d="M44 2 85 74H3Z" stroke="white" stroke-width="2.4" fill="none"/><path d="M28 56 34 49 36 32 32 29V22H37V26H41V22H46V26H50V22H55V29L51 32 53 48 60 56 68 59 73 65H12L19 60Z"/><path fill="#0b1014" d="M34 34 49 37 34 35zM26 58l11-6 7 2 8-3 10 6-10-4-9 3-6-2zM42 65V60a2 2 0 0 1 4 0v5z"/></svg>
+<div><b>RHODES ISLAND</b><small>AUDIO TERMINAL</small></div>
+</div>
+<nav aria-label="主导航">
+<button class="home selected"><i data-i="sound"></i>播放台</button>
+<button class="library"><i data-i="grid"></i>唱片库</button>
+<button class="queue"><i data-i="queue"></i>播放队列</button>
+</nav>
+<div class="perch"><img id="rosmontis" src="assets/rosmontis.png" alt="趴在菜单栏里休息的迷迭香"></div>
+<div class="tools">
+<button class="search" aria-label="搜索唱片与曲目" title="搜索"><i data-i="search"></i></button>
+<button id="full" aria-label="切换全屏" title="切换全屏"><i data-i="screen"></i></button>
+<span class="split"></span><button class="mode" id="settings" aria-label="切换昼夜及界面设置" aria-haspopup="true" aria-expanded="false"><i id="sceneIcon"></i><span id="sceneLabel">自动</span></button>
+<time id="clock">--:--</time>
+</div>
+<section id="preferences" hidden aria-label="场景设置">
+<div class="prefTitle">场景设置 <small>AMBIENCE</small></div>
+<div class="switches"><button data-mode="auto">自动</button><button data-mode="day">白昼</button><button data-mode="night">夜航</button></div>
+<p>自动模式在 06:00 至 18:00 显示白昼</p>
+<label>舰灯与飘尘<input type="checkbox" id="atmos" checked></label>
+<label>干员小像<input type="checkbox" id="crew" checked></label>
+</section>
+</header>
+<section class="hero" aria-live="polite">
+<div class="code"><span class="badge"><i data-i="eq"></i><span id="source">PREVIEW</span></span><span class="index">DISC <b id="disc">01</b> <em>//</em> TRACK <b id="number">01</b></span></div>
+<h1 id="title"></h1>
+<div class="credit"><strong id="artist"></strong><span class="split"></span><button id="record"></button><span id="year"></span></div>
+</section>
+<div class="signal"><div class="quality"><span>WAV</span>44.1 kHz <u></u> 16 bit <u></u> STEREO</div>
+<div class="monitor" title="左右声道示意 · 按 WAV 抽样数据随进度更新" aria-label="左右声道抽样电平"><i></i><i></i></div></div>
+<div class="rule"><span>RI</span><i></i></div>
+<div class="place"><i data-i="loc"></i> 罗德岛本舰 <em>/</em> LANDSHIP</div>
+<div class="dock">
+<img id="kaltsit" src="assets/kaltsit.png" alt="拿着终端查看波形的凯尔希">
+<div class="transport">
+<button id="previous" title="上一曲" aria-label="上一曲"><i data-i="prev"></i></button>
+<button id="toggle" title="播放" aria-label="播放"><i data-i="play"></i></button>
+<button id="next" title="下一曲" aria-label="下一曲"><i data-i="next"></i></button>
+</div>
+<div class="trackline">
+<time id="elapsed">02:07</time>
+<div id="wavebox">
+<div id="samples"></div><div id="needle"></div>
+<input type="range" min="0" max="10000" value="0" id="seek" aria-label="调整进度">
+</div>
+<time id="length">05:21</time>
+</div>
+<div class="volume">
+<button id="voice" title="静音" aria-label="静音"><i data-i="vol"></i></button>
+<input type="range" min="0" max="100" value="32" id="volume" aria-label="试听音量">
+</div>
+<img id="amiya" src="assets/amiya.png" alt="戴着耳机坐在播放台边缘的阿米娅">
+</div>
+</div>
+<section class="shelf">
+<div class="shelftop">
+<div class="heading"><s></s>唱片收藏 <small>ALBUM COLLECTION</small></div>
+<div class="stats"></div>
+<div class="pager"><button id="back" title="上一页" aria-label="上一页"><i data-i="left"></i></button><b id="page">01</b><em>/</em><span id="pages">07</span><button id="forth" title="下一页" aria-label="下一页"><i data-i="right"></i></button></div>
+</div>
+<div id="covers"></div>
+</section>
+</main>
+<dialog id="drawer">
+<div class="top"><button id="return" aria-label="后退"><i data-i="left"></i></button><div class="room"><span id="location"></span><h2 id="panel"></h2></div><button id="close" aria-label="关闭"><i data-i="close"></i></button></div>
+<div id="facets">
+<input type="search" id="find" name="keyword" autocomplete="off" placeholder="搜索专辑、曲名、艺术家…" aria-label="搜索专辑曲名艺术家">
+<select id="series" aria-label="CD 系列"><option value="">全部系列</option></select>
+<select id="musician" aria-label="专辑艺术家"><option value="">全部专辑艺术家</option></select>
+</div>
+<div id="results"></div>
+</dialog>
+<div id="toast" hidden role="status"></div>
+<script src="assets/demo.js"></script>
+<script src="terminal.js"></script>
+<script src="watch.js"></script>
+</body></html>

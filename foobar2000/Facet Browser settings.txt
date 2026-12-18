@@ -1,0 +1,25 @@
+Facet Browser settings
+
+[Columns]
+CD 系列	$if2(%series%,$directory(%path%,2))
+专辑艺术家	[%album artist%]
+专辑	[%album%]
+曲目艺术家	[%artist%]
+发行年份	[%date%]
+碟号	[%discnumber%]
+曲目	[%tracknumber%. ]%title%
+Genre	[%genre%]
+Album artist	[%album artist%]
+Artist	[%artist%]
+Date	[%date%]
+Album	[%album%]
+Track	[%tracknumber%. ]%title%
+Title	%title%
+Filename	%filename%
+Filename.ext	%filename_ext%
+
+[Selection playlist]
+唱片选曲
+
+[Sort pattern]
+%album artist%|%album%|$num(%discnumber%,2)|$num(%tracknumber%,3)
