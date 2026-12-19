@@ -86,12 +86,43 @@ const collection = (() => {
     return {w, lr};
   }
 
-  return releases.map(([name, artist, series, year, titles, cover], id) => ({
-    name, artist, series, year, cover, discs: 1,
-    songs: titles.split('|').map((title, i) => ({
-      disc: 1, track: i + 1, title, artist, path: '',
-      dur: id === 0 && i === 14 ? 321 : 145 + (id * 41 + i * 23) % 180,
-      ...profile(id * 100 + i + 1)
-    }))
-  }));
+  // Short original bilingual cues for the first track. Drag the waveform to preview.
+  const deckLyrics = `[00:00.00]今夜，甲板上的风很轻
+[00:00.00]A light wind crosses the deck tonight
+[00:12.00]两盏灯在远处交班
+[00:12.00]Two lights change watch in the distance
+[00:28.00]我把耳机分给你一半
+[00:28.00]We share a pair of headphones
+[00:47.00]听见山谷慢慢退到身后
+[00:47.00]We hear the valley fade behind us
+[01:05.00]窗沿积了一小片月光
+[01:05.00]A little moonlight gathers on the sill
+[01:23.00]等这首歌唱完
+[01:23.00]When the song ends
+[01:40.00]我们就把名字写进航海日志
+[01:40.00]We'll sign our names in the ship's log
+[02:03.00]下一班，天就亮了
+[02:03.00]Daybreak comes with the next watch`;
+
+  // These are labels only. The demo never supplies a playable file or network URL.
+  return releases.map(([name, artist, series, year, titles, cover], index) => {
+    const id = 'demo-' + name.toLowerCase().replaceAll(' ', '-');
+    const folder = 'demo:///' + id + '/';
+    return {
+      demo: true, id, name, artist, series, year, cover, discs: 1,
+      songs: titles.split('|').map((title, i) => {
+        const track = i + 1;
+        const number = String(track).padStart(2, '0');
+        return {
+          demo: true, id: id + '-d01-t' + number, disc: 1, track, title, artist,
+          path: '', cuePath: folder + '01.cue', wavPath: folder + number + '.wav',
+          format: {codec: 'PCM', rate: 44100, bits: 16, channels: 2, bitrate: 1411},
+          lrcFile: folder + number + '.lrc',
+          lrc: id === 'demo-night-watch' && track === 1 ? deckLyrics : '',
+          dur: index === 0 && i === 14 ? 321 : 145 + (index * 41 + i * 23) % 180,
+          ...profile(index * 100 + track)
+        };
+      })
+    };
+  });
 })();

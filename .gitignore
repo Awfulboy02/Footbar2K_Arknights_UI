@@ -17,6 +17,16 @@ library.json
 *.mp3
 *.m4a
 *.cue
+*.lrc
+*.fth
+!foobar2000/CD Library.fth
+qa-*.html
+RI-03-*.json
+profile/
+portable_mode_enabled
+*.bak
+*.p12
+*.pfx
 *.log
 *.m3u*
 *.fpl*
